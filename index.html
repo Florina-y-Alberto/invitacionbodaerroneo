@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Florina &amp; Alberto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1a3a;
+  --navy2:#112a56;
+  --baby:#a8cde8;
+  --babyl:#dcebf6;
+  --camel:#c19a6b;
+  --linen:#cdbda3;
+  --linenl:#e9dfcd;
+  --cream:#fbf6ec;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --script:'Great Vibes','Cormorant Garamond',cursive;
+  --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font-family:var(--serif);background:var(--cream);color:var(--navy);font-size:20px;line-height:1.6;overflow-x:hidden}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+  background:rgba(10,26,58,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(193,154,107,.45)}
+.logo{height:36px;display:flex;align-items:center;text-decoration:none}
+.logo img{height:34px;width:auto}
+.logo .mono{display:none;font-family:var(--serif);font-weight:500;font-size:21px;letter-spacing:.06em;color:var(--camel);white-space:nowrap}
+.mono em,.ring-mono em{font-family:var(--sans);font-style:normal;font-weight:300}
+.logo.noimg .mono{display:block}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-rsvp{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--cream);
+  border:1px solid var(--camel);padding:7px 14px;border-radius:30px;transition:.3s}
+.nav-rsvp:hover{background:var(--camel);color:var(--navy)}
+.lang{display:flex;gap:2px;font-family:var(--sans)}
+.lang button{background:none;border:0;color:var(--baby);font:500 12px var(--sans);letter-spacing:.12em;padding:6px 7px;cursor:pointer;opacity:.6;transition:.3s;border-bottom:1px solid transparent}
+.lang button.on{opacity:1;color:var(--cream);border-bottom-color:var(--camel)}
+.lang button:hover{opacity:1}
+
+/* ---------- SPLASH ---------- */
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+  background:radial-gradient(circle at 50% 35%,var(--navy2) 0%,var(--navy) 70%);color:var(--cream);transition:opacity 1s ease,visibility 1s}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#splash .ring{width:150px;height:150px;border-radius:50%;border:1px solid var(--camel);display:grid;place-items:center;margin-bottom:28px;position:relative;animation:float 4s ease-in-out infinite}
+#splash .ring::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(168,205,232,.5)}
+#splash .ring span{font-family:var(--serif);font-weight:500;font-size:40px;letter-spacing:.04em;color:var(--camel)}
+.kicker{font-family:var(--sans);font-size:13px;letter-spacing:.35em;text-transform:uppercase;color:var(--baby)}
+#splash h2{font-family:var(--script);font-weight:400;font-size:clamp(46px,9vw,76px);line-height:1.1;margin:10px 0 28px}
+#splash h2 i{font-family:var(--script);font-style:normal;font-weight:400;font-size:.8em;color:var(--camel);padding:0 .2em}
+.btn{display:inline-block;font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  padding:14px 30px;border-radius:40px;border:1px solid var(--camel);background:var(--camel);color:var(--navy);font-weight:500;transition:.35s}
+.btn:hover{background:transparent;color:var(--camel);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--camel)}
+.btn.ghost:hover{background:var(--camel);color:var(--navy)}
+#splash .lang{margin-top:26px}
+#splash .lang button{font-size:13px;padding:6px 12px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- LAYOUT ---------- */
+section{padding:96px 24px;position:relative}
+.wrap{max-width:1040px;margin:0 auto}
+.narrow{max-width:700px;margin:0 auto;text-align:center}
+h2.title{font-family:var(--script);font-weight:400;font-size:clamp(40px,7vw,58px);line-height:1.15;margin-bottom:12px}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto 34px;color:var(--camel);max-width:260px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.7}
+.orn svg{width:16px;height:16px;fill:currentColor}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- HERO ---------- */
+#hero{min-height:100vh;padding-top:120px;display:flex;align-items:center;color:var(--cream);
+  background:radial-gradient(ellipse at 80% 20%,rgba(168,205,232,.22),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(193,154,107,.16),transparent 50%),linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%)}
+#hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero-text{text-align:left}
+.names{font-family:var(--script);font-weight:400;font-size:clamp(64px,10vw,118px);line-height:1;margin:16px 0 22px}
+.names span{display:block}
+.names i{font-family:var(--script);font-style:normal;font-weight:400;color:var(--camel);font-size:.7em;display:block;margin:0 0 0 .9em;line-height:1}
+.hero-date{font-size:clamp(24px,3.4vw,34px);letter-spacing:.08em;color:var(--baby);border-top:1px solid rgba(193,154,107,.6);display:inline-block;padding-top:14px}
+.scroll-hint{margin-top:44px;font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--linen);opacity:.8}
+.frame{position:relative;width:min(100%,420px);aspect-ratio:3/4;margin-left:auto;border-radius:999px 999px 18px 18px;overflow:hidden;
+  background:linear-gradient(160deg,var(--linenl),var(--baby));border:1px solid var(--camel);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.frame::after{content:"";position:absolute;inset:10px;border:1px solid rgba(251,246,236,.7);border-radius:999px 999px 10px 10px;pointer-events:none}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame-wrap{position:relative;justify-self:end;width:100%;max-width:420px}
+.frame-wrap::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--camel);border-radius:999px 999px 18px 18px;opacity:.6}
+
+/* ---------- MENSAJE ---------- */
+#mensaje{background:var(--cream)}
+#mensaje p{font-size:clamp(20px,2.4vw,28px);font-style:italic;color:var(--navy2);margin-bottom:26px}
+#mensaje p.story span{display:block}
+@media(min-width:701px){#mensaje p.story span{white-space:nowrap}}
+#mensaje p.ask{font-size:clamp(22px,3vw,28px);font-style:normal;font-weight:600;color:var(--navy);max-width:700px;margin-left:auto;margin-right:auto}
+
+/* ---------- DETALLES ---------- */
+#lugar{background:var(--linenl);text-align:center}
+.when{font-size:clamp(28px,4.5vw,42px);font-weight:500;text-transform:capitalize;letter-spacing:.02em}
+.venue-photo{width:min(100%,640px);aspect-ratio:16/10;margin:34px auto 22px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--baby),var(--linen));
+  box-shadow:0 18px 40px rgba(10,26,58,.22);border:1px solid var(--camel)}
+.venue-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.venue-photo:hover img{transform:scale(1.05)}
+.venue-name{font-size:clamp(26px,4vw,36px);font-weight:500;color:var(--navy2);margin-bottom:22px}
+
+/* ---------- DRESS ---------- */
+#dress{background:var(--navy);color:var(--cream);text-align:center}
+#dress .title{color:var(--baby)}
+.dress-list{display:grid;gap:18px;max-width:720px;margin:0 auto}
+.dress-item{border:1px solid rgba(193,154,107,.55);border-radius:14px;padding:20px 26px;background:rgba(168,205,232,.06);transition:.4s}
+.dress-item:hover{transform:translateY(-4px);background:rgba(168,205,232,.12);border-color:var(--camel)}
+.dress-item b{display:block;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--camel);margin-bottom:4px}
+.dress-item p{font-size:22px}
+
+/* ---------- ITINERARIO ---------- */
+#itinerario{background:var(--cream);text-align:center}
+.timeline{position:relative;list-style:none;max-width:680px;margin:50px auto 0;padding:10px 0}
+.timeline::before,.tl-fill{content:"";position:absolute;left:50%;top:0;width:2px;transform:translateX(-50%);background:var(--linen);opacity:.6;height:100%}
+.tl-fill{background:linear-gradient(var(--camel),var(--baby));opacity:1;height:0;transition:height .15s linear;z-index:1}
+.step{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;padding:20px 0;cursor:pointer;position:relative}
+.step .time{text-align:right;font-family:var(--sans);font-size:clamp(20px,3vw,26px);font-weight:300;letter-spacing:.06em;color:var(--linen);transition:.5s}
+.step .label{text-align:left;font-size:clamp(20px,3vw,27px);font-weight:500;color:var(--linen);transition:.5s;padding-left:6px}
+.step .node{z-index:2;justify-self:center;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--cream);border:2px solid var(--linen);color:var(--linen);transition:.5s}
+.step .node svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step.active .time{color:var(--camel)}
+.step.active .label{color:var(--navy)}
+.step.active .node{background:var(--navy);border-color:var(--camel);color:var(--baby);box-shadow:0 0 0 6px rgba(168,205,232,.3)}
+.step:hover .label{transform:translateX(6px)}
+.step:hover .time{transform:translateX(-6px)}
+.step.pulse .node{animation:pulse .9s ease}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.28) rotate(8deg)}100%{transform:scale(1)}}
+
+/* ---------- RSVP ---------- */
+#rsvp{background:linear-gradient(180deg,var(--babyl),var(--cream));text-align:center}
+#rsvp .lead{font-size:clamp(22px,3vw,28px);font-style:italic;max-width:640px;margin:0 auto 34px;color:var(--navy2)}
+#rsvp .lead strong{font-style:normal;display:block;font-size:1.15em;margin-bottom:6px;color:var(--navy)}
+.rsvp-info{font-size:clamp(19px,2.6vw,24px);max-width:600px;margin:0 auto 32px;color:var(--navy)}
+
+/* ---------- FOOTER ---------- */
+footer{background:radial-gradient(ellipse at 50% 0%,var(--navy2),var(--navy) 70%);color:var(--cream);text-align:center;padding:100px 24px 70px}
+footer .big{font-family:var(--script);font-size:clamp(54px,9vw,90px);line-height:1.1;color:var(--baby);margin-bottom:40px}
+.count{display:flex;justify-content:center;gap:clamp(10px,3vw,26px);flex-wrap:wrap}
+.cd{width:clamp(74px,19vw,112px);padding:18px 6px;border:1px solid rgba(193,154,107,.6);border-radius:14px;background:rgba(168,205,232,.07)}
+.cd b{display:block;font-family:var(--sans);font-weight:300;font-size:clamp(30px,7vw,48px);line-height:1.1;color:var(--cream)}
+.cd small{font-family:var(--sans);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--baby)}
+
+/* ---------- MUSICA ---------- */
+#yt-wrap{position:fixed;left:-9999px;top:0;width:220px;height:220px;opacity:0;pointer-events:none}
+#music{position:fixed;right:16px;bottom:16px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--camel);background:rgba(10,26,58,.9);color:var(--baby);cursor:pointer;display:grid;place-items:center;transition:.3s}
+#music:hover{background:var(--camel);color:var(--navy)}
+#music svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#music .off{display:none}
+#music.paused .on{display:none}
+#music.paused .off{display:block}
+#music.playing::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--camel);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+
+/* ---------- ESTRELLAS ---------- */
+.stars{position:relative;overflow:hidden}
+.stars-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.stars>*:not(.stars-canvas){position:relative;z-index:1}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:820px){
+  body{font-size:18px}
+  section{padding:72px 20px}
+  #hero{padding-top:100px}
+  #hero .wrap{grid-template-columns:1fr;gap:44px;text-align:center}
+  .hero-text{text-align:center}
+  .names i{margin-left:0}
+  .frame-wrap{justify-self:center;max-width:340px}
+  .frame-wrap::before{inset:14px -10px -14px 10px}
+  .nav-rsvp{padding:6px 10px;font-size:10.5px;letter-spacing:.1em}
+  .nav-right{gap:8px}
+  .step{grid-template-columns:1fr 54px 1.15fr}
+  .step .node{width:46px;height:46px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<!-- PANTALLA DE BIENVENIDA -->
+<div id="splash" class="stars">
+  <div class="ring"><span class="ring-mono">F <em>&amp;</em> A</span></div>
+  <div class="kicker" data-i18n="splash_kicker">Estás invitado/a</div>
+  <h2>Florina <i data-i18n="and">y</i> Alberto</h2>
+  <button class="btn" id="openBtn" data-i18n="splash_open">Abrir invitación</button>
+  <div class="lang">
+    <button data-l="es" class="on">Español</button>
+    <button data-l="ro">Română</button>
+  </div>
+</div>
+
+<!-- BARRA SUPERIOR -->
+<nav>
+  <a class="logo" href="#hero" aria-label="Florina &amp; Alberto">
+    <img src="logo.png" alt="Logo" onerror="this.parentElement.classList.add('noimg');this.remove()">
+    <span class="mono">F <em>&amp;</em> A</span>
+  </a>
+  <div class="nav-right">
+    <div class="lang">
+      <button data-l="es" class="on">ES</button>
+      <button data-l="ro">RO</button>
+    </div>
+    <a class="nav-rsvp" href="#rsvp" data-i18n="nav_rsvp">Confirmar asistencia</a>
+  </div>
+</nav>
+
+<!-- PORTADA -->
+<section id="hero" class="stars">
+  <div class="wrap">
+    <div class="hero-text reveal">
+      <div class="kicker" data-i18n="hero_kicker">¡Nos casamos!</div>
+      <h1 class="names"><span>Florina</span><i data-i18n="and">y</i><span>Alberto</span></h1>
+      <div class="hero-date" data-i18n="hero_date">21 de agosto de 2027</div>
+      <div class="scroll-hint" data-i18n="scroll">Desliza ↓</div>
+    </div>
+    <div class="frame-wrap reveal">
+      <div class="frame"><img src="foto1.jpeg" alt="Florina y Alberto" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENSAJE -->
+<section id="mensaje">
+  <div class="narrow reveal" style="max-width:980px">
+    <div class="orn"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+    <p class="story">
+      <span data-i18n="msg1a">Desde que nos conocimos no nos hemos vuelto a separar.</span>
+      <span data-i18n="msg1b">Aunque todo haya pasado muy deprisa, lo tenemos muy claro:</span>
+      <span data-i18n="msg1c">queremos seguir mirándonos así para siempre, y por eso nos casamos.</span>
+    </p>
+    <p class="ask" data-i18n="msg2">No nos imaginamos viviendo el día más importante de nuestras vidas sin ti: ¿nos acompañas?</p>
+  </div>
+</section>
+
+<!-- FECHA Y LUGAR -->
+<section id="lugar">
+  <div class="narrow reveal" style="max-width:760px">
+    <div class="kicker" style="color:var(--camel)" data-i18n="when_kicker">El gran día</div>
+    <div class="orn"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+    <div class="when" data-i18n="when">sábado 21 de agosto de 2027</div>
+    <div class="venue-photo"><img src="lugar.jpeg" alt="Salón de Celebraciones El Bosque" onerror="this.remove()"></div>
+    <div class="venue-name">Salón de Celebraciones El Bosque</div>
+    <a class="btn" target="_blank" rel="noopener" data-i18n="btn_map"
+       href="https://www.google.com/maps/place/Sal%C3%B3n+de+celebraciones+El+Bosque/@37.2153139,-7.0857541,17z/data=!3m1!4b1!4m6!3m5!1s0xd11d30072da4c97:0x75bcce81a652ba88!8m2!3d37.2153139!4d-7.0831792!16s%2Fg%2F11y9d7hp4n?entry=tts&g_ep=EgoyMDI2MTEyMy4wIOC7DCoASAFQAw%3D%3D&skid=c3c41b65-4db3-43ac-9a03-b22b64d3bc42">Cómo llegar</a>
+  </div>
+</section>
+
+<!-- DRESS CODE -->
+<section id="dress" class="stars">
+  <div class="narrow reveal">
+    <h2 class="title" data-i18n="dress_title">Dress code</h2>
+    <div class="orn"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+    <div class="dress-list">
+      <div class="dress-item"><b data-i18n="dress_l1">Código de vestimenta</b><p data-i18n="dress_t1">Sin protocolo, venid como más a gusto estéis.</p></div>
+      <div class="dress-item"><b data-i18n="dress_l2">Prohibido</b><p data-i18n="dress_t2">Ir de blanco y venir sin ganas de fiesta.</p></div>
+      <div class="dress-item"><b data-i18n="dress_l3">Recomendado</b><p data-i18n="dress_t3">Ropa fresquita y zapatos cómodos para bailar toda la noche.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARIO -->
+<section id="itinerario">
+  <div class="narrow reveal" style="max-width:760px">
+    <h2 class="title" data-i18n="it_title">Itinerario</h2>
+    <div class="orn"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+    <ol class="timeline" id="timeline">
+      <div class="tl-fill" id="tlFill"></div>
+      <li class="step"><span class="time">19:00</span>
+        <span class="node"><svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M8 5l1-2 1 2M14 5l1-2 1 2"/></svg></span>
+        <span class="label" data-i18n="it1">Ceremonia civil</span></li>
+      <li class="step"><span class="time">20:30</span>
+        <span class="node"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9z"/><path d="M12 13v7M8 20h8"/></svg></span>
+        <span class="label" data-i18n="it2">Cóctel de bienvenida</span></li>
+      <li class="step"><span class="time">22:00</span>
+        <span class="node"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg></span>
+        <span class="label" data-i18n="it3">Cena</span></li>
+      <li class="step"><span class="time">23:45</span>
+        <span class="node"><svg viewBox="0 0 24 24"><path d="M4 21h16v-7H4z"/><path d="M6 14v-3h12v3M12 11V8"/><path d="M12 5.5c1 1 1 2 0 2.5-1-.5-1-1.5 0-2.5z"/></svg></span>
+        <span class="label" data-i18n="it4">Brindis y tarta</span></li>
+      <li class="step"><span class="time">00:00</span>
+        <span class="node"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+        <span class="label" data-i18n="it5">Baile</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CONFIRMAR ASISTENCIA -->
+<section id="rsvp">
+  <div class="narrow reveal" style="max-width:760px">
+    <h2 class="title" data-i18n="rsvp_title">Confirmar asistencia</h2>
+    <div class="orn"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+    <p class="lead"><strong data-i18n="rsvp_l1">¡No queremos que falte nadie!</strong><span data-i18n="rsvp_l2">Para ayudarnos con los últimos preparativos, por favor confírmanos si vienes antes del 1 de julio.</span></p>
+    <p class="rsvp-info" data-i18n="rsvp_info">Para confirmar tu asistencia, accede al enlace de abajo y rellena el formulario. Es la única forma de confirmar y solo te llevará un minuto.</p>
+    <a id="rsvpLink" class="btn" target="_blank" rel="noopener" data-i18n="rsvp_open"
+       href="https://docs.google.com/forms/d/e/1FAIpQLSfIiKFTUJfC3-rL8Jd-AQGULyUNLVLH-m3l0VT2PjgH2xmfJw/viewform?usp=header">Confirmar asistencia aquí</a>
+  </div>
+</section>
+
+<!-- FINAL -->
+<footer class="stars">
+  <div class="reveal">
+    <div class="big" data-i18n="foot_title">Os esperamos</div>
+    <div class="count" id="count">
+      <div class="cd"><b id="cd-d">0</b><small data-i18n="cd_d">días</small></div>
+      <div class="cd"><b id="cd-h">0</b><small data-i18n="cd_h">horas</small></div>
+      <div class="cd"><b id="cd-m">0</b><small data-i18n="cd_m">min</small></div>
+      <div class="cd"><b id="cd-s">0</b><small data-i18n="cd_s">seg</small></div>
+    </div>
+  </div>
+</footer>
+
+<!-- MÚSICA -->
+<div id="yt-wrap"><div id="yt"></div></div>
+<button id="music" class="paused" aria-label="Música">
+  <svg class="on" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+</button>
+
+<script>
+/* ===== TRADUCCIONES ===== */
+const I18N = {
+  es: {
+    splash_kicker:"Estás invitado/a", splash_open:"Abrir invitación", nav_rsvp:"Confirmar asistencia",
+    and:"y", hero_kicker:"¡Nos casamos!", hero_date:"21 de agosto de 2027", scroll:"Desliza ↓",
+    msg1a:"Desde que nos conocimos no nos hemos vuelto a separar.",
+    msg1b:"Aunque todo haya pasado muy deprisa, lo tenemos muy claro:",
+    msg1c:"queremos seguir mirándonos así para siempre, y por eso nos casamos.",
+    msg2:"No nos imaginamos viviendo el día más importante de nuestras vidas sin ti: ¿nos acompañas?",
+    when_kicker:"El gran día", when:"sábado 21 de agosto de 2027", btn_map:"Cómo llegar",
+    dress_title:"Dress code",
+    dress_l1:"Código de vestimenta", dress_t1:"Sin protocolo, venid como más a gusto estéis.",
+    dress_l2:"Prohibido", dress_t2:"Ir de blanco y venir sin ganas de fiesta.",
+    dress_l3:"Recomendado", dress_t3:"Ropa fresquita y zapatos cómodos para bailar toda la noche.",
+    it_title:"Itinerario", it1:"Ceremonia civil", it2:"Cóctel de bienvenida", it3:"Cena", it4:"Brindis y tarta", it5:"Baile",
+    rsvp_title:"Confirmar asistencia", rsvp_l1:"¡No queremos que falte nadie!",
+    rsvp_l2:"Para ayudarnos con los últimos preparativos, por favor confírmanos si vienes antes del 1 de julio.",
+    rsvp_info:"Para confirmar tu asistencia, accede al enlace de abajo y rellena el formulario. Es la única forma de confirmar y solo te llevará un minuto.",
+    rsvp_open:"Confirmar asistencia aquí",
+    foot_title:"Os esperamos", cd_d:"días", cd_h:"horas", cd_m:"min", cd_s:"seg",
+    page_title:"Florina & Alberto · Nuestra boda", music:"Música"
+  },
+  ro: {
+    splash_kicker:"Ești invitat/ă", splash_open:"Deschide invitația", nav_rsvp:"Confirmă prezența",
+    and:"și", hero_kicker:"Ne căsătorim!", hero_date:"21 august 2027", scroll:"Derulează ↓",
+    msg1a:"De când ne-am cunoscut, nu ne-am mai despărțit niciodată.",
+    msg1b:"Chiar dacă totul s-a întâmplat foarte repede, avem lucrurile foarte clare:",
+    msg1c:"vrem să ne privim așa pentru totdeauna și de aceea ne căsătorim.",
+    msg2:"Nu ne imaginăm să trăim cea mai importantă zi din viețile noastre fără tine: ne vei fi alături?",
+    when_kicker:"Ziua cea mare", when:"sâmbătă, 21 august 2027", btn_map:"Cum ajungi",
+    dress_title:"Dress code",
+    dress_l1:"Cod vestimentar", dress_t1:"Fără protocol, veniți cum vă simțiți cel mai bine.",
+    dress_l2:"Interzis", dress_t2:"Să veniți îmbrăcați în alb sau fără chef de petrecere.",
+    dress_l3:"Recomandat", dress_t3:"Haine ușoare și pantofi comozi, ca să dansăm toată noaptea.",
+    it_title:"Programul zilei", it1:"Ceremonia civilă", it2:"Cocktail de bun venit", it3:"Cina", it4:"Toast și tort", it5:"Dans",
+    rsvp_title:"Confirmă prezența", rsvp_l1:"Nu vrem să lipsească nimeni!",
+    rsvp_l2:"Ca să ne ajuți cu ultimele pregătiri, te rugăm să ne confirmi dacă vii înainte de 1 iulie.",
+    rsvp_info:"Pentru a-ți confirma prezența, accesează linkul de mai jos și completează formularul. Este singura modalitate de confirmare și îți va lua doar un minut.",
+    rsvp_open:"Confirmă prezența aici",
+    foot_title:"Vă așteptăm", cd_d:"zile", cd_h:"ore", cd_m:"min", cd_s:"sec",
+    page_title:"Florina & Alberto · Nunta noastră", music:"Muzică"
+  }
+};
+
+const RSVP_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfIiKFTUJfC3-rL8Jd-AQGULyUNLVLH-m3l0VT2PjgH2xmfJw/viewform?usp=header';
+function setLang(l){
+  if(!I18N[l]) l = 'es';
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = I18N[l][el.dataset.i18n];
+    if(v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on', b.dataset.l === l));
+  document.title = I18N[l].page_title;
+  document.getElementById('music').setAttribute('aria-label', I18N[l].music);
+  // El enlace al formulario de Google se abre en el idioma elegido
+  document.getElementById('rsvpLink').href = RSVP_URL + '&hl=' + l;
+  try{ localStorage.setItem('lang', l); }catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let initial = 'es';
+try{ initial = localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('ro') ? 'ro' : 'es'); }catch(e){}
+setLang(initial);
+
+/* ===== MÚSICA (YouTube en bucle) ===== */
+const VID = 'clbSJVSUjak';
+let player, ytReady = false, wantPlay = false, userPaused = false;
+const musicBtn = document.getElementById('music');
+
+function refreshMusicBtn(){
+  let playing = false;
+  try{ playing = ytReady && player.getPlayerState() === 1; }catch(e){}
+  musicBtn.classList.toggle('paused', !playing);
+  musicBtn.classList.toggle('playing', playing);
+}
+window.onYouTubeIframeAPIReady = function(){
+  player = new YT.Player('yt', {
+    width:'200', height:'200', videoId: VID,
+    playerVars:{ autoplay:1, controls:0, loop:1, playlist:VID, playsinline:1, rel:0, disablekb:1, fs:0, iv_load_policy:3 },
+    events:{
+      onReady:()=>{ ytReady = true; if(wantPlay) startMusic(); else { try{ player.playVideo(); }catch(e){} } },
+      onStateChange:e=>{
+        if(e.data === YT.PlayerState.ENDED){ player.seekTo(0); player.playVideo(); }   // al terminar, vuelve a empezar
+        refreshMusicBtn();
+      }
+    }
+  });
+};
+function startMusic(){
+  wantPlay = true;
+  if(!ytReady) return;
+  try{ player.unMute(); player.setVolume(65); player.playVideo(); }catch(e){}
+  setTimeout(refreshMusicBtn, 500);
+}
+musicBtn.addEventListener('click',()=>{
+  let playing = false;
+  try{ playing = player.getPlayerState() === 1; }catch(e){}
+  if(playing){ userPaused = true; player.pauseVideo(); }
+  else { userPaused = false; startMusic(); }
+  setTimeout(refreshMusicBtn, 300);
+});
+// Si el navegador bloqueó el autoplay, arranca con el primer gesto del usuario
+['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,()=>{
+  if(!userPaused){
+    let playing=false; try{ playing = ytReady && player.getPlayerState()===1; }catch(e){}
+    if(!playing) startMusic();
+  }
+},{once:true,passive:true}));
+(function(){ const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); })();
+
+/* ===== ESTRELLAS EN LOS FONDOS AZUL OSCURO ===== */
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLORS = ['251,246,236','168,205,232','193,154,107'];
+  const fields = [];
+  const rnd = (a,b)=>a + Math.random()*(b-a);
+
+  function spawn(f){
+    const k = Math.random();
+    return { x:rnd(0,f.w), y:rnd(0,f.h), r:rnd(.4,1.5),
+             vx:rnd(-.12,.12), vy:rnd(-.1,.06),
+             ph:rnd(0,6.28), sp:rnd(.5,1.8),
+             col: k < .7 ? COLORS[0] : (k < .92 ? COLORS[1] : COLORS[2]) };
+  }
+  function draw(f,t){
+    const ctx = f.ctx;
+    ctx.clearRect(0,0,f.w,f.h);
+    for(const s of f.stars){
+      if(!reduce){
+        s.x += s.vx; s.y += s.vy;
+        if(s.x < -4) s.x = f.w + 4; else if(s.x > f.w + 4) s.x = -4;
+        if(s.y < -4) s.y = f.h + 4; else if(s.y > f.h + 4) s.y = -4;
+      }
+      const a = .2 + .8 * (.5 + .5 * Math.sin(t * .001 * s.sp * 2 + s.ph));
+      ctx.fillStyle = 'rgba(' + s.col + ',' + a.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+      if(s.r > 1.1){                       // pequeño resplandor en las más grandes
+        ctx.fillStyle = 'rgba(' + s.col + ',' + (a * .14).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 3.2, 0, 6.2832); ctx.fill();
+      }
+    }
+  }
+  function makeField(host){
+    const c = document.createElement('canvas');
+    c.className = 'stars-canvas';
+    host.insertBefore(c, host.firstChild);
+    const f = { host, c, ctx:c.getContext('2d'), stars:[], w:0, h:0, visible:true };
+    function resize(){
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      f.w = host.offsetWidth; f.h = host.offsetHeight;
+      if(!f.w || !f.h) return;
+      c.width = f.w * dpr; c.height = f.h * dpr;
+      f.ctx.setTransform(dpr,0,0,dpr,0,0);
+      const n = Math.round(Math.min(170, Math.max(30, f.w * f.h / 9000)));
+      f.stars = Array.from({length:n}, ()=>spawn(f));
+      if(reduce) draw(f, 0);
+    }
+    f.resize = resize;
+    resize();
+    if('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
+    new IntersectionObserver(es=>{ f.visible = es[0].isIntersecting; }).observe(host);
+    fields.push(f);
+  }
+  document.querySelectorAll('.stars').forEach(makeField);
+  if(!reduce){
+    (function frame(t){
+      fields.forEach(f=>{ if(f.visible && f.w) draw(f, t); });
+      requestAnimationFrame(frame);
+    })(0);
+  }
+})();
+
+/* ===== PANTALLA DE BIENVENIDA ===== */
+document.getElementById('openBtn').addEventListener('click',()=>{
+  startMusic();
+  document.getElementById('splash').classList.add('hide');
+  setTimeout(()=>{ document.getElementById('splash').style.display = 'none'; }, 1100);
+  document.body.classList.remove('locked');
+  setTimeout(()=>window.dispatchEvent(new Event('scroll')), 100);
+});
+
+/* ===== APARICIÓN AL HACER SCROLL ===== */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== ITINERARIO DINÁMICO ===== */
+const tl = document.getElementById('timeline'), fill = document.getElementById('tlFill');
+const steps = [...tl.querySelectorAll('.step')];
+function updateTimeline(){
+  const vh = window.innerHeight, line = vh * .62;
+  const r = tl.getBoundingClientRect();
+  const p = Math.max(0, Math.min(1, (line - r.top) / r.height));
+  fill.style.height = (p * 100) + '%';
+  steps.forEach(s=>{
+    const n = s.querySelector('.node').getBoundingClientRect();
+    s.classList.toggle('active', n.top + n.height/2 < line);
+  });
+}
+window.addEventListener('scroll', updateTimeline, {passive:true});
+window.addEventListener('resize', updateTimeline);
+updateTimeline();
+steps.forEach(s=>s.addEventListener('click',()=>{
+  s.classList.remove('pulse'); void s.offsetWidth; s.classList.add('pulse');
+}));
+
+/* ===== CUENTA ATRÁS ===== */
+const target = new Date('2027-08-21T19:00:00+02:00').getTime();
+function tick(){
+  let d = Math.max(0, target - Date.now());
+  const days = Math.floor(d/864e5); d -= days*864e5;
+  const h = Math.floor(d/36e5); d -= h*36e5;
+  const m = Math.floor(d/6e4); d -= m*6e4;
+  const s = Math.floor(d/1e3);
+  document.getElementById('cd-d').textContent = days;
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
